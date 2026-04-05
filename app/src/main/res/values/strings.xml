@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">valopedia-v2</string>
+    <string name="title_matches">Matches</string>
+    <string name="title_events">Events</string>
+    <string name="title_news">News</string>
+    <string name="title_rankings">Rankings</string>
+    <string name="title_stats">Stats</string>
+    <string name="toast_selected">%1$s Button is Selected</string>
+</resources>

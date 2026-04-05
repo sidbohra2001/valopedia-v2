@@ -1,0 +1,40 @@
+# Build Objects
+.gradle/
+build/
+app/build/
+*.iml
+.idea/
+local.properties
+.DS_Store
+
+# Android Studio / IntelliJ
+.idea/workspace.xml
+.idea/libraries/
+.idea/modules.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/caches/
+.idea/shelf/
+.idea/dictionaries
+.idea/vcs.xml
+.idea/jsLibraryMappings.xml
+.idea/codeStyles/
+.idea/inspectionProfiles/
+
+# Captures and logs
+/captures
+*.log
+
+# Native build
+.externalNativeBuild
+.cxx
+cmake-build-debug/
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Secrets
+google-services.json
+jks
+keystore

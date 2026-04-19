@@ -58,9 +58,42 @@ public class NewsDetailScrapper {
                     }
                 }
 
-                // Get the article body and clean it up a bit (keeping basic text structure)
+                // Get the article body and keep HTML for formatting
                 Element bodyEl = doc.select(".article-body").first();
-                String content = (bodyEl != null) ? bodyEl.text().trim() : "No content available.";
+                String content;
+                if (bodyEl != null) {
+                    // 1. Remove obvious tooltip and hover elements from VLR
+                    // Based on inspection, the roster info is in .wf-hover-card
+                    bodyEl.select(".mod-tooltip, .tooltip, .team-stats-hover, .player-stats-hover, .wf-tooltip, .wf-hover-card, .ge-text-light, .js-hover").remove();
+                    
+                    // 2. Remove elements that are explicitly hidden via inline styles or classes
+                    bodyEl.select("[style*='display:none'], [style*='display: none'], [style*='visibility:hidden'], [style*='visibility: hidden'], .d-none").remove();
+
+                    // 3. Remove any elements that VLR might use for hidden metadata/hover info
+                    // Specifically targeting the roster info that bleeds in
+                    bodyEl.select("span[style*='position: absolute'], div[style*='position: absolute'], span[style*='position:absolute'], div[style*='position:absolute']").remove();
+
+                    // Pre-process lists because TextView/Html rendering ignores <li> tags
+                    for (Element li : bodyEl.select("li")) {
+                        // Avoid double bulleting if already processed
+                        if (!li.text().startsWith("• ")) {
+                            li.prepend("• ");
+                        }
+                        // Ensure there's a line break after each list item for TextView
+                        if (!li.html().endsWith("<br>") && !li.html().endsWith("<br/>")) {
+                            li.append("<br/>");
+                        }
+                    }
+                    
+                    // Also handle paragraph spacing
+                    for (Element p : bodyEl.select("p")) {
+                        p.append("<br/>");
+                    }
+
+                    content = bodyEl.html().trim();
+                } else {
+                    content = "No content available.";
+                }
 
                 NewsDetailModel detail = NewsDetailModel.builder()
                         .title(title)

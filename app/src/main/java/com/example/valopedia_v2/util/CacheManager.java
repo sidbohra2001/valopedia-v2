@@ -22,7 +22,7 @@ public class CacheManager {
 
     // Cache Keys
     public static final String KEY_NEWS_LIST = "cache_news_list";
-    public static final String KEY_NEWS_DETAIL_PREFIX = "cache_news_detail_";
+    public static final String KEY_NEWS_DETAIL_PREFIX = "cache_news_detail_v2_";
     public static final String KEY_MATCHES = "cache_matches";
     public static final String KEY_EVENTS = "cache_events";
     public static final String KEY_RANKINGS = "cache_rankings";

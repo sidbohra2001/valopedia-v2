@@ -1,16 +1,17 @@
 package com.example.valopedia_v2.fragments;
 
 import android.os.Bundle;
+import android.text.method.LinkMovementMethod;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.text.HtmlCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.valopedia_v2.R;
@@ -101,7 +102,13 @@ public class NewsDetailFragment extends Fragment {
         tvTitle.setText(newsDetail.getTitle());
         tvDate.setText(newsDetail.getDate());
         tvAuthor.setText(newsDetail.getAuthor());
-        tvContent.setText(newsDetail.getContent());
+
+        if (newsDetail.getContent() != null) {
+            tvContent.setText(HtmlCompat.fromHtml(newsDetail.getContent(), HtmlCompat.FROM_HTML_MODE_COMPACT));
+            // Make links clickable
+            tvContent.setMovementMethod(LinkMovementMethod.getInstance());
+        }
+
         pbLoading.setVisibility(View.GONE);
     }
 }

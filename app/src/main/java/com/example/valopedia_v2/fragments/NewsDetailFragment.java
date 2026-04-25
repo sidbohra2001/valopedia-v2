@@ -23,7 +23,7 @@ public class NewsDetailFragment extends Fragment {
 
     private static final String ARG_URL = "news_url";
     private String newsUrl;
-    
+
     private TextView tvTitle, tvDate, tvAuthor, tvContent;
     private ProgressBar pbLoading;
     private CacheManager cacheManager;
@@ -48,7 +48,7 @@ public class NewsDetailFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_news_detail, container, false);
-        
+
         tvTitle = view.findViewById(R.id.tv_detail_title);
         tvDate = view.findViewById(R.id.tv_detail_date);
         tvAuthor = view.findViewById(R.id.tv_detail_author);

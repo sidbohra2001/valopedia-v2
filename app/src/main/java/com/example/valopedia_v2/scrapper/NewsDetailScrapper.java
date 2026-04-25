@@ -14,6 +14,7 @@ public class NewsDetailScrapper {
 
     public interface DetailScrapeCallback {
         void onDataLoaded(NewsDetailModel newsDetail);
+
         void onError(String message);
     }
 
@@ -26,7 +27,7 @@ public class NewsDetailScrapper {
                         .get();
 
                 String title = doc.select(".article-header-title, h1").text().trim();
-                
+
                 String date = "";
                 String author = "";
 
@@ -37,19 +38,19 @@ public class NewsDetailScrapper {
                     // Title is already taken from h1
                     // The rest of the text in header usually contains author and date
                     String headerText = headerInfo.text().replace(title, "").trim();
-                    
+
                     // author is usually the first part, date is the second (e.g. "jenopelle 1 day ago")
                     // However, let's use specific classes if they exist
                     Element authorEl = headerInfo.select("a[href^='/user/'], .article-header-author").first();
                     if (authorEl != null) {
                         author = authorEl.text().trim();
                     }
-                    
+
                     Element dateEl = headerInfo.select(".ge-text-light, .article-header-date").first();
                     if (dateEl != null) {
                         date = dateEl.text().trim();
                     }
-                    
+
                     // If we still don't have them, try splitting the header text
                     if (author.isEmpty() || date.isEmpty()) {
                         String[] parts = headerText.split("\\s+", 2);
@@ -65,7 +66,7 @@ public class NewsDetailScrapper {
                     // 1. Remove obvious tooltip and hover elements from VLR
                     // Based on inspection, the roster info is in .wf-hover-card
                     bodyEl.select(".mod-tooltip, .tooltip, .team-stats-hover, .player-stats-hover, .wf-tooltip, .wf-hover-card, .ge-text-light, .js-hover").remove();
-                    
+
                     // 2. Remove elements that are explicitly hidden via inline styles or classes
                     bodyEl.select("[style*='display:none'], [style*='display: none'], [style*='visibility:hidden'], [style*='visibility: hidden'], .d-none").remove();
 
@@ -84,7 +85,7 @@ public class NewsDetailScrapper {
                             li.append("<br/>");
                         }
                     }
-                    
+
                     // Also handle paragraph spacing
                     for (Element p : bodyEl.select("p")) {
                         p.append("<br/>");
@@ -109,7 +110,8 @@ public class NewsDetailScrapper {
             } catch (Exception e) {
                 Log.e("DETAIL_SCRAPPER", "Error: ", e);
                 new Handler(Looper.getMainLooper()).post(() -> {
-                    if (callback != null) callback.onError("Failed to load article: " + e.getMessage());
+                    if (callback != null)
+                        callback.onError("Failed to load article: " + e.getMessage());
                 });
             }
         }).start();

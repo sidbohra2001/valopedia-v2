@@ -18,6 +18,7 @@ import androidx.fragment.app.FragmentTransaction;
 import com.example.valopedia_v2.R;
 import com.example.valopedia_v2.fragments.EventsFragment;
 import com.example.valopedia_v2.fragments.MatchesFragment;
+import com.example.valopedia_v2.fragments.NewsDetailFragment;
 import com.example.valopedia_v2.fragments.NewsFragment;
 import com.example.valopedia_v2.fragments.RankingsFragment;
 import com.example.valopedia_v2.fragments.StatsFragment;
@@ -40,9 +41,21 @@ public class DashboardActivity extends AppCompatActivity {
 
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottom_navigation);
 
-        // Set default fragment to News
-        loadFragment(new NewsFragment());
-        bottomNavigationView.setSelectedItemId(R.id.nav_news);
+        // Manage visibility of bottom nav based on fragment
+        getSupportFragmentManager().addOnBackStackChangedListener(() -> {
+            Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.fragment_container);
+            if (currentFragment instanceof NewsDetailFragment) {
+                bottomNavigationView.animate().translationY(bottomNavigationView.getHeight() + 100).setDuration(300).start();
+            } else {
+                bottomNavigationView.animate().translationY(0).setDuration(300).start();
+            }
+        });
+
+        if (savedInstanceState == null) {
+            // Set default fragment to News
+            loadFragment(new NewsFragment());
+            bottomNavigationView.setSelectedItemId(R.id.nav_news);
+        }
 
         bottomNavigationView.setOnItemSelectedListener(new NavigationBarView.OnItemSelectedListener() {
             @Override
@@ -93,11 +106,17 @@ public class DashboardActivity extends AppCompatActivity {
     private void loadFragment(Fragment fragment) {
         FragmentManager fragmentManager = getSupportFragmentManager();
         FragmentTransaction transaction = fragmentManager.beginTransaction();
-        
+
         // Custom animation: Slide up and Fade in
-        transaction.setCustomAnimations(R.anim.fragment_slide_up_fade_in, 0);
-        
+        transaction.setCustomAnimations(R.anim.fragment_slide_up_fade_in, 0, 0, R.anim.fragment_slide_up_fade_in);
+
         transaction.replace(R.id.fragment_container, fragment);
+
+        // If it's a detail fragment, add to backstack
+        if (fragment instanceof NewsDetailFragment) {
+            transaction.addToBackStack(null);
+        }
+
         transaction.commit();
     }
 }

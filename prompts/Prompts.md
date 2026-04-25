@@ -93,3 +93,53 @@ we scroll the fragments downwards
 - Whenever we try to get any data first we'll check if it is available under SharedPreferences and is not expired
 - If available and not expired, we'll render that data
 - If available but expired, we'll scrape new data and will update the SharedPreferences
+
+--- 
+# Display Events in Events Fragment
+
+- I want that when user clicks the events menu from the bottom navbar, the fragment_events.xml should animate in.
+- In the fragment_events.xml, I want the following:
+  - On top, a spinner to select the tier from the tier list scraped from the VLR website
+  - Below that a spinner to select the region from the region list scraped from the VLR website
+  - Below that a line separating the filters mentioned above from the list scrollView containing list of events, scrapped from the VLR website
+  - At the bottom just above the bottom navbar, I want a filter bar hovering over the scroll view where user can choose from, `ONGOING`, `UPCOMING` and `COMPLETED`
+  - The events in the scrollView should be viewed in the form of RecyclerView, each item should be a card, with the following visuals:
+    - On top, left aligned, Events Name in bold
+    - Below that event status (ONGOING/UPCOMING/COMLPETED) and prize pool (gravity: start and end respectively)
+    - Below that date and region (gravity: start and end respectively)
+    - On the extreme right hand side, covering the complete height of the card, the event logo, in a square box
+    - The card should have proper margins and alignments and visual appearance
+  - The appearance of the layout should be modern and should match the overall project theme
+  - The spinners on top for tier and region should be static and non-scrollable with the events list
+  - The tier and region filter are related to each other, first filter with tier and then with the region
+  - The floating filter bar with the event status should fade away when the events are scrolled down and fade back when the events are scrolled up
+  - The floating filter bar should be capsule shaped, with only text and no icons
+- Use the given url for reference for scrapping: `https://www.vlr.gg/events`
+
+---
+# Corrections
+
+- The floating filter bar is hiding behind the main bottom navbar
+- Change the design of the main bottom navbar to capsule type too
+- While applying filters based on tier and region the url becomes something like: https://www.vlr.gg/events/?tier=all&region=all
+  - TIER filter in query parameter:
+    - ALL: tier=all
+    - VCT: tier=60
+    - VCL: tier=61
+    - T3: tier=62
+    - GC: tier=63
+    - CG: tier=64
+    - OFFSEASON: tier=67
+  - REGION filter in query parameter:
+    - ALL: region=all
+    - AMER: region=26
+    - EMEA: region=27
+    - PAC: region=28
+    - CN: region=24
+- The Ongoing status is showing as UPCOMING too
+- In place of event date in the event card we are getting `ongoing status` or `upcoming status` or `completed status` text
+- The Region in the event card is a flag image so make necessary changes
+- The floating filter should filter events after the scrapping is done based on the value in EventModel.getStatus()
+- Provide proper android:id to each component in the newly created layouts
+- Put all the hardcoded strings in the XML files in strings.xml
+- Put all the hardcoded strings in the Java classes in StringConstants.java

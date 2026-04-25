@@ -6,4 +6,28 @@
     <string name="title_rankings">Rankings</string>
     <string name="title_stats">Stats</string>
     <string name="toast_selected">%1$s Button is Selected</string>
+
+    <string name="label_tier">Tier</string>
+    <string name="label_region">Region</string>
+    <string name="status_ongoing">ONGOING</string>
+    <string name="status_upcoming">UPCOMING</string>
+    <string name="status_completed">COMPLETED</string>
+
+    <string-array name="tiers_array">
+        <item>ALL</item>
+        <item>VCT</item>
+        <item>VCL</item>
+        <item>T3</item>
+        <item>GC</item>
+        <item>CG</item>
+        <item>OFFSEASON</item>
+    </string-array>
+
+    <string-array name="regions_array">
+        <item>ALL</item>
+        <item>AMER</item>
+        <item>EMEA</item>
+        <item>PAC</item>
+        <item>CN</item>
+    </string-array>
 </resources>

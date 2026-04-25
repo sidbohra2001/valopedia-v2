@@ -17,7 +17,6 @@ import com.example.valopedia_v2.adapter.NewsAdapter;
 import com.example.valopedia_v2.constants.StringConstants;
 import com.example.valopedia_v2.model.NewsDashboardModel;
 import com.example.valopedia_v2.scrapper.NewsDashboardScrapper;
-
 import com.example.valopedia_v2.util.CacheManager;
 import com.google.gson.reflect.TypeToken;
 
@@ -31,7 +30,7 @@ public class NewsFragment extends Fragment {
     private RecyclerView rvNews;
     private NewsAdapter newsAdapter;
     private ProgressBar pbLoading;
-    private List<NewsDashboardModel> newsList = new ArrayList<>();
+    private final List<NewsDashboardModel> newsList = new ArrayList<>();
     private CacheManager cacheManager;
 
     @Nullable
@@ -41,7 +40,7 @@ public class NewsFragment extends Fragment {
 
         rvNews = view.findViewById(R.id.rv_news);
         pbLoading = view.findViewById(R.id.pb_news_loading);
-        
+
         rvNews.setLayoutManager(new LinearLayoutManager(getContext()));
         newsAdapter = new NewsAdapter(newsList, getContext());
         rvNews.setAdapter(newsAdapter);
@@ -55,7 +54,8 @@ public class NewsFragment extends Fragment {
     }
 
     private void loadNewsData() {
-        Type listType = new TypeToken<List<NewsDashboardModel>>() {}.getType();
+        Type listType = new TypeToken<List<NewsDashboardModel>>() {
+        }.getType();
         List<NewsDashboardModel> cachedData = cacheManager.getFromCache(CacheManager.KEY_NEWS_LIST, listType, CacheManager.TTL_NEWS);
 
         if (cachedData != null && !cachedData.isEmpty()) {
@@ -79,7 +79,7 @@ public class NewsFragment extends Fragment {
                         newsList.clear();
                         newsList.addAll(loadedNews);
                         newsAdapter.notifyDataSetChanged();
-                        
+
                         // Save to cache
                         cacheManager.saveToCache(CacheManager.KEY_NEWS_LIST, loadedNews);
 

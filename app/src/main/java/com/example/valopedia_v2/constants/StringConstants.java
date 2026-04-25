@@ -6,6 +6,24 @@ public class StringConstants {
     public static final String MATCHES_URI = "matches";
     public static final String NEWS_URI = "news";
     public static final String EVENTS_URI = "events";
+    public static final String EVENTS_URL = "https://www.vlr.gg/events";
+
+    // Tier query parameters
+    public static final String TIER_ALL = "all";
+    public static final String TIER_VCT = "60";
+    public static final String TIER_VCL = "61";
+    public static final String TIER_T3 = "62";
+    public static final String TIER_GC = "63";
+    public static final String TIER_CG = "64";
+    public static final String TIER_OFFSEASON = "67";
+
+    // Region query parameters
+    public static final String REGION_ALL = "all";
+    public static final String REGION_AMER = "26";
+    public static final String REGION_EMEA = "27";
+    public static final String REGION_PAC = "28";
+    public static final String REGION_CN = "24";
+
     public static final String RANKINGS_URI = "rankings";
     public static final String STATS_URI = "statss";
 }

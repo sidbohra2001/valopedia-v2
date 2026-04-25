@@ -12,7 +12,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.valopedia_v2.R;
-import com.example.valopedia_v2.constants.StringConstants;
 import com.example.valopedia_v2.fragments.NewsDetailFragment;
 import com.example.valopedia_v2.model.NewsDashboardModel;
 
@@ -20,8 +19,8 @@ import java.util.List;
 
 public class NewsAdapter extends RecyclerView.Adapter<NewsAdapter.NewsViewHolder> {
 
-    private List<NewsDashboardModel> newsList;
-    private Context context;
+    private final List<NewsDashboardModel> newsList;
+    private final Context context;
 
     public NewsAdapter(List<NewsDashboardModel> newsList, Context context) {
         this.newsList = newsList;

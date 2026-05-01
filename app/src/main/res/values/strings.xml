@@ -1,17 +1,18 @@
 <resources>
     <string name="app_name">valopedia-v2</string>
     <string name="title_matches">Matches</string>
-    <string name="title_events">Events</string>
-    <string name="title_news">News</string>
-    <string name="title_rankings">Rankings</string>
-    <string name="title_stats">Stats</string>
-    <string name="toast_selected">%1$s Button is Selected</string>
-
-    <string name="label_tier">Tier</string>
-    <string name="label_region">Region</string>
+    <string name="filter_schedule">SCHEDULE</string>
+    <string name="filter_results">RESULTS</string>
     <string name="status_ongoing">ONGOING</string>
     <string name="status_upcoming">UPCOMING</string>
     <string name="status_completed">COMPLETED</string>
+
+    <string name="label_tier">Tier</string>
+    <string name="label_region">Region</string>
+    <string name="title_rankings">Rankings</string>
+    <string name="title_stats">Stats</string>
+    <string name="title_events">Events</string>
+    <string name="title_news">News</string>
 
     <string-array name="tiers_array">
         <item>ALL</item>

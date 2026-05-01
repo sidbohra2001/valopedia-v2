@@ -13,11 +13,13 @@ import org.jsoup.select.Elements;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class NewsDashboardScrapper {
 
     public interface ScrapeCallback {
-        void onDataLoaded(List<NewsDashboardModel> newsList);
+        void onDataLoaded(List<NewsDashboardModel> newsList, int maxPages);
 
         void onError(String message);
     }
@@ -26,7 +28,7 @@ public class NewsDashboardScrapper {
         new Thread(() -> {
             try {
                 Document doc = Jsoup.connect(url)
-                        .userAgent("Mozilla/5.0 (Linux; Android 10; SM-G960U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.181 Mobile Safari/537.36")
+                        .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36")
                         .header("Accept-Language", "en-US,en;q=0.9")
                         .timeout(15000)
                         .get();
@@ -99,10 +101,41 @@ public class NewsDashboardScrapper {
                             .build());
                 }
 
-                Log.i("NEWS_SCRAPPER", "scrapeNews: " + results);
+                // Extract max pages
+                int maxPages = 1;
+                
+                // Strategy 1: Look for pagination buttons
+                Elements paginationItems = doc.select(".mod-page, .wf-pagination-item, .btn.mod-page");
+                for (Element pItem : paginationItems) {
+                    String pText = pItem.text().trim();
+                    try {
+                        String cleaned = pText.replaceAll("[^0-9]", "");
+                        if (!cleaned.isEmpty()) {
+                            int pNum = Integer.parseInt(cleaned);
+                            if (pNum > maxPages) maxPages = pNum;
+                        }
+                    } catch (NumberFormatException ignored) {}
+                }
 
+                // Strategy 2: Look for any links with ?page=
+                Elements pageLinks = doc.select("a[href*=\"page=\"]");
+                Pattern pattern = Pattern.compile("page=(\\d+)");
+                for (Element link : pageLinks) {
+                    String href = link.attr("href");
+                    Matcher matcher = pattern.matcher(href);
+                    if (matcher.find()) {
+                        try {
+                            int pNum = Integer.parseInt(matcher.group(1));
+                            if (pNum > maxPages) maxPages = pNum;
+                        } catch (NumberFormatException ignored) {}
+                    }
+                }
+
+                Log.i("NEWS_SCRAPPER", "scrapeNews: " + results.size() + " items, Max Pages: " + maxPages);
+
+                int finalMaxPages = maxPages;
                 new Handler(Looper.getMainLooper()).post(() -> {
-                    if (callback != null) callback.onDataLoaded(results);
+                    if (callback != null) callback.onDataLoaded(results, finalMaxPages);
                 });
 
             } catch (Exception e) {

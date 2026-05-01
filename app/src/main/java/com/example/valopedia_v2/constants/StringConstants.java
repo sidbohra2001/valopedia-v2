@@ -7,6 +7,7 @@ public class StringConstants {
     public static final String NEWS_URI = "news";
     public static final String EVENTS_URI = "events";
     public static final String EVENTS_URL = "https://www.vlr.gg/events";
+    public static final String NEWS_URL_PAGINATED = "https://www.vlr.gg/news/?page=";
 
     // Tier query parameters
     public static final String TIER_ALL = "all";
@@ -26,4 +27,6 @@ public class StringConstants {
 
     public static final String RANKINGS_URI = "rankings";
     public static final String STATS_URI = "statss";
+    public static final String MATCHES_SCHEDULE_URL = "https://www.vlr.gg/matches/schedule/?page=";
+    public static final String MATCHES_RESULTS_URL = "https://www.vlr.gg/matches/results/?page=";
 }

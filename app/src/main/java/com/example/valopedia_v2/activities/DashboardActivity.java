@@ -77,9 +77,9 @@ public class DashboardActivity extends AppCompatActivity {
 
                 if (fragment != null) {
                     loadFragment(fragment);
-                    String title = item.getTitle().toString();
-                    String toastMessage = getString(R.string.toast_selected, title);
-                    Toast.makeText(DashboardActivity.this, toastMessage, Toast.LENGTH_SHORT).show();
+//                    String title = item.getTitle().toString();
+//                    String toastMessage = getString(R.string.toast_selected, title);
+//                    Toast.makeText(DashboardActivity.this, toastMessage, Toast.LENGTH_SHORT).show();
                     return true;
                 }
                 return false;

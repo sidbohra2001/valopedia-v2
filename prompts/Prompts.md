@@ -94,6 +94,25 @@ we scroll the fragments downwards
 - If available and not expired, we'll render that data
 - If available but expired, we'll scrape new data and will update the SharedPreferences
 
+---
+# Pagination in the News Page
+
+- I want to add the feature of pagination to the News Fragment
+- The url for the news page is as follows: `https://www.vlr.gg/news/?page=1`
+- You can refer the above link for reference for scrapping
+- At the bottom of the page you'll find page numbers mentioned like `1 2 3 ... 199`
+- The starting page number is `1` but you'll need to figure out the maximum page number by scrapping
+- On the layout I want the following changes:
+  - News (on top, center)
+  - Page number buttons in a horizontal scroll view (1 to max)
+  - A separate scroll view which contains the news cards, the Page Number section should not scroll up and down with it.
+- Whatever page number button is pressed it should be added to the news page url
+- Keep the button number's width and height uniform
+- The selected page button should be distinguishable
+- Default page number is always 1
+- Change the existing URL for the news page from `https://www.vlr.gg/news/` to `https://www.vlr.gg/news/?page=1`
+- Do not break any other business logic
+
 --- 
 # Display Events in Events Fragment
 
@@ -143,3 +162,35 @@ we scroll the fragments downwards
 - Provide proper android:id to each component in the newly created layouts
 - Put all the hardcoded strings in the XML files in strings.xml
 - Put all the hardcoded strings in the Java classes in StringConstants.java
+
+---
+# Matches fragment implementation
+
+- Let's work on the `fragment_matches`, the url for the page is `https://www.vlr.gg/matches/schedule/?page=1`
+- You can refer the mentioned URL for scrapping
+- The layout will follow pagination with default page as `1` and maximum available page number you'll need to scrape from the page
+- There will be two sections: `SCHEDULE` (containing UPCOMING and LIVE matches) and `RESULTS` (containing past matches)
+- These section filter will be present at the bottom vertically above bottom nav bar, like the floating capsule of event filter (in `fragment_events`) following the same design
+- I want the page layout as follows:
+  - Remove the `Matches`heading 
+  - Page number buttons (On top, horizontal scroll view)
+  - Matches list in Recycler View and scroll View (should not scroll the page button section)
+  - `SCHEDULE` and `RESULTS` floating filter in capsule form (vertically above bottom nav bar, fades in and out based on the scroll of the matches list)
+  - Floating filter should highlight the selected filter value
+- Based on the filter or the page number selected the value should be omitted in the URL, like:
+  - `SCHEDULE` + page: `3` => `https://www.vlr.gg/matches/schedule/?page=3`
+  - `RESULTS` + page: `4` => `https://www.vlr.gg/matches/results/?page=4`
+- Filters will work in the order of `SCHEDULE/RESULT` then `page number`
+- The matches should be shown in the form of cards
+- Each match card should have the following layout:
+  - Event Name (on top, center-bold) example: `VCT 2026 EMEA Stage 1`
+  - Round (below event name, center, slighlty smaller than event name) example: `Group Stage Week 5`
+  - Date and Time (below Round, center)
+  - Team A (Extreme left, bold, multiline/word wrap)
+  - Country Code Team A (below team A, lighter text, smaller font) scrapped from country flag
+  - Team B (Extreme right, bold, multiline/word wrap)
+  - Country Code Team B (below team B, lighter text, smaller font) scrapped from country flag
+  - Score Team A : Score Team B (between Team A and Team B, large font, bold) replace with `- : -` if match is `UPCOMING`
+  - Status (bottom, center, bold) example: `LIVE` (RED), `UPCOMING\n<remaining_time (HH : MM remaining)>` (GREEN), `COMPLETED\n<passed_time (HH : MM ago)>` (GREY)
+  - Event Logo (Extreme right, even outside Team B, square, covering complete card height)
+- Keep the design similar to existing project 

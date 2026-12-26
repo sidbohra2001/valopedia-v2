@@ -27,6 +27,7 @@
 - **📊 13-Region Rankings & Favorite Teams** — Track global and regional power rankings with live `owcdn.net` logos, ratings, streaks, earnings, and star any team to pin it to your Home dashboard.
 - **📈 Advanced Player Stats** — Filter by region and timespan, search instantaneously, filter by org, and sort across Rating, ACS, K:D, KAST, ADR, HS%, and **Clutch%** with agent pick-rate icons.
 - **🧊 Frosted Glass Adaptive UI** — Light mode + true **`#000000` Dark mode**, circular white-backed logo badges across every theme, floating frosted-glass capsule bottom navigation bar on phones, `NavigationRail` + animated **50/50 split-pane detail reveal** on tablets/landscape, dynamic system bar icons, and native highest display refresh rate support (90Hz / 120Hz / 144Hz).
+- **📲 Home-Screen Widgets** — Three resizable tactical dark-glass `4×2` widgets (**Live Matches Ticker**, **Favorite Team Pulse**, **Esports News Pulse**) with manual refresh buttons, Spoiler-Free support, automatic in-app sync, and deep links directly into match scoreboards & full articles.
 - **💾 Offline-First Room Cache** — Per-endpoint TTL caching (2 min matches, 30 min news, 6 hr events, 12 hr rankings, 1 hr stats) with automatic stale-cache fallback when offline.
 
 ---
@@ -35,7 +36,7 @@
 
 ```text
 Valopedia V2/
-├── app/                   # App shell, MainActivity, MainViewModel, adaptive split-pane, release signing
+├── app/                   # App shell, MainActivity, MainViewModel, widgets, adaptive split-pane, release signing
 ├── core/
 │   ├── model/             # Pure Kotlin domain models, URL normalizer, numeric parsing & sorting
 │   ├── network/           # Singleton OkHttpClient + CookieJar, VlrService, VlrHtmlParser, VlrDetailParser

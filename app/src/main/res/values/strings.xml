@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">Valopedia</string>
+    <string name="widget_match_label">Valopedia • Live Matches</string>
+    <string name="widget_match_desc">Live and upcoming VALORANT matches with instant refresh</string>
+    <string name="widget_fav_label">Valopedia • Favorite Team</string>
+    <string name="widget_fav_desc">Your pinned VALORANT team rank, record, and next match</string>
+    <string name="widget_news_label">Valopedia • Esports News</string>
+    <string name="widget_news_desc">Latest competitive VALORANT headlines from VLR.gg</string>
 </resources>

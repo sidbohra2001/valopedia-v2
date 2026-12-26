@@ -1,5 +1,6 @@
 package com.valopedia
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -81,7 +82,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.valopedia.core.model.DetailTarget
+import com.valopedia.core.model.NewsArticle
 import com.valopedia.core.model.ThemeMode
+import com.valopedia.widget.WidgetIntents
 import com.valopedia.core.ui.components.AmbientGlassBackdrop
 import com.valopedia.core.ui.components.DetailPane
 import com.valopedia.core.ui.components.glassBorderStroke
@@ -110,15 +113,19 @@ enum class ValTab(
 }
 
 class MainActivity : ComponentActivity() {
+    private val pendingWidgetIntent = androidx.compose.runtime.mutableStateOf<Intent?>(null)
+
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         requestHighestRefreshRate()
+        pendingWidgetIntent.value = intent
         val app = application as ValopediaApp
         setContent {
             val windowSizeClass = calculateWindowSizeClass(this)
             val vm: MainViewModel = viewModel(factory = MainViewModel.Factory(app.container))
+            val widgetIntent by pendingWidgetIntent
             val settings by vm.settings.collectAsStateWithLifecycle()
             val systemDark = isSystemInDarkTheme()
             val useDark = when (settings.themeMode) {
@@ -146,10 +153,18 @@ class MainActivity : ComponentActivity() {
             ) {
                 ValopediaRoot(
                     viewModel = vm,
-                    widthSizeClass = windowSizeClass.widthSizeClass
+                    widthSizeClass = windowSizeClass.widthSizeClass,
+                    widgetIntent = widgetIntent,
+                    onConsumeWidgetIntent = { pendingWidgetIntent.value = null }
                 )
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        pendingWidgetIntent.value = intent
     }
 
     override fun onResume() {
@@ -189,9 +204,45 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun ValopediaRoot(
     viewModel: MainViewModel,
-    widthSizeClass: WindowWidthSizeClass
+    widthSizeClass: WindowWidthSizeClass,
+    widgetIntent: Intent? = null,
+    onConsumeWidgetIntent: () -> Unit = {}
 ) {
     var activeTab by rememberSaveable { mutableStateOf(ValTab.HOME) }
+
+    // Handle deep links tapped from home-screen widgets
+    LaunchedEffect(widgetIntent) {
+        val intent = widgetIntent ?: return@LaunchedEffect
+        val tabName = intent.getStringExtra(WidgetIntents.EXTRA_TAB)
+        val matchUrl = intent.getStringExtra(WidgetIntents.EXTRA_MATCH_URL)
+        val matchLabel = intent.getStringExtra(WidgetIntents.EXTRA_MATCH_LABEL)
+        val newsUrl = intent.getStringExtra(WidgetIntents.EXTRA_NEWS_URL)
+        val newsTitle = intent.getStringExtra(WidgetIntents.EXTRA_NEWS_TITLE)
+
+        if (!tabName.isNullOrBlank()) {
+            runCatching { ValTab.valueOf(tabName) }.getOrNull()?.let { activeTab = it }
+        }
+        if (!matchUrl.isNullOrBlank()) {
+            viewModel.openDetail(DetailTarget.MatchLink(matchUrl, matchLabel ?: "Match"))
+        } else if (!newsUrl.isNullOrBlank()) {
+            viewModel.openDetail(
+                DetailTarget.News(
+                    NewsArticle(
+                        id = newsUrl,
+                        title = newsTitle ?: "Article",
+                        description = "",
+                        date = "",
+                        author = "",
+                        regionCode = "",
+                        url = newsUrl
+                    )
+                )
+            )
+        }
+        if (tabName != null || matchUrl != null || newsUrl != null) {
+            onConsumeWidgetIntent()
+        }
+    }
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val detailStack by viewModel.detailStack.collectAsStateWithLifecycle()
     val detailTarget = detailStack.lastOrNull()

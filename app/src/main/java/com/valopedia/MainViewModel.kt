@@ -35,7 +35,8 @@ import kotlinx.coroutines.launch
 
 class MainViewModel(
     private val repository: ValopediaRepository,
-    private val settingsStore: SettingsStore
+    private val settingsStore: SettingsStore,
+    private val onSyncWidgets: () -> Unit = {}
 ) : ViewModel() {
 
     val settings: StateFlow<AppSettings> = settingsStore.settings
@@ -208,6 +209,7 @@ class MainViewModel(
                         error = if (matches.isEmpty() && news.isEmpty()) firstErr else null
                     )
                 }
+                onSyncWidgets()
             } catch (e: Exception) {
                 _homeState.update { it.copy(isLoading = false, error = e.localizedMessage ?: "Failed to load feed") }
             }
@@ -326,12 +328,14 @@ class MainViewModel(
         viewModelScope.launch {
             val isFav = favoriteTeamKeys.value.contains(team.id)
             repository.toggleFavoriteTeam(team, isFav)
+            onSyncWidgets()
         }
     }
 
     fun removeFavoriteTeam(teamKey: String) {
         viewModelScope.launch {
             repository.removeFavoriteTeam(teamKey)
+            onSyncWidgets()
         }
     }
 
@@ -395,7 +399,10 @@ class MainViewModel(
     }
 
     fun setSpoilerFree(enabled: Boolean) {
-        viewModelScope.launch { settingsStore.setSpoilerFree(enabled) }
+        viewModelScope.launch {
+            settingsStore.setSpoilerFree(enabled)
+            onSyncWidgets()
+        }
     }
 
     fun runHealthCheck() {
@@ -418,7 +425,7 @@ class MainViewModel(
     class Factory(private val container: AppContainer) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return MainViewModel(container.repository, container.settingsStore) as T
+            return MainViewModel(container.repository, container.settingsStore, container::refreshWidgets) as T
         }
     }
 }

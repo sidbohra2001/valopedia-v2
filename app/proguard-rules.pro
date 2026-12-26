@@ -1,6 +1,9 @@
 # Preserve Kotlin/Java metadata for Gson reflection & Room
 -keepattributes Signature, *Annotation*, EnclosingMethod, InnerClasses
 
+# Keep AppWidget providers for release builds
+-keep class com.valopedia.widget.** { *; }
+
 # Keep domain models serialized by Gson in Room cache columns
 -keep class com.valopedia.core.model.** { *; }
 
